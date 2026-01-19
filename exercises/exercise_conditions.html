@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_conditions</title>
+</head>
+<body>
+    <div id="output"></div>
+
+    <script>
+        let amount = parseInt(prompt("How much did the member spend this month in additional charges?"));
+
+        let basic_fees=500;
+
+        let sub_total=amount+basic_fees;
+
+        let discount="";
+
+        if(amount>=2001)
+        {
+            discount = 20;
+        }
+        else if(amount>=1001 && amount<=2000) 
+        {
+            discount = 15;
+        } 
+        else if(amount>=501 && amount<=1000)
+         {
+            discount = 12.5;
+        } 
+        else if(amount>=250 && amount<=500)
+        {
+            discount = 10;
+        } 
+        else 
+        {
+            discount = 0;
+        }
+
+        let final_fee_bill=sub_total-((sub_total*discount)/100);
+        
+        let tax=(final_fee_bill*6.25)/100;
+
+        let grand_total=final_fee_bill+tax;
+
+        document.getElementById("output").innerHTML="Membership Fee: $"+basic_fees+"<br>";
+        document.getElementById("output").innerHTML+="Additional Fee: $"+amount+"<br><br>";
+        document.getElementById("output").innerHTML+="Subtotal: $"+sub_total+"<br>";
+        document.getElementById("output").innerHTML+="Discount:"+discount+"%<br><br>";
+        document.getElementById("output").innerHTML+="Final Fee Bill: $"+final_fee_bill+"<br>";
+        document.getElementById("output").innerHTML+="Tax: $"+tax+"<br><br>";
+        document.getElementById("output").innerHTML+="Grand Total: $"+grand_total;
+    </script>
+</body>
+</html>

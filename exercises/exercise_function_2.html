@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_function_2</title>
+</head>
+<body>
+    <div id="output"></div>
+
+    <script>
+        function detofe(degre)
+        {
+            var ferenheit=(degre*9/5)+32;
+            return ferenheit;
+        }
+        
+        function fetode(feren)
+        {
+            var degree=(feren-32)*5/9;
+            return degree;
+        }
+
+        let choice=prompt("enter number for (d to f=1) and for (f to d=2)");
+
+        if(choice==1)
+        {
+            let degre=prompt("enter degree");
+            document.getElementById("output").innerHTML=degre+"°C = "+detofe(degre)+"°F";
+        }
+        else if(choice==2)
+        {
+            let feren=prompt("enter ferenheit");
+            document.getElementById("output").innerHTML=feren+"°F = "+fetode(feren)+"°C";
+        }
+        else
+        {
+            alert("invalid choice");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<script>
+    fetch("cities.csv")
+    .then(x=>x.text())
+    .then(y=>displayText(y));
+
+    displayText=(text)=>console.log(text);
+</script>

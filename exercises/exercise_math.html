@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let atBats=300;
+        let hits=65;
+        let singles=50;
+        let doubles=5;
+        let triples=3;
+        let homeruns=7;
+        let walks=22;
+        
+        let Batting_Average=hits/(atBats-walks);
+        
+        let On_Base_Percentage=(hits+walks)/atBats;
+        
+        let Total_Bases=singles+(doubles*2)+(triples*3)+(homeruns*4);
+
+        document.write(Batting_Average+"<br>");
+        document.write(On_Base_Percentage+"<br>");
+        document.write(Total_Bases);
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+*
+{
+    margin: 0;
+    padding: 0;
+}
+.container
+{
+    margin-top: 40px;
+    text-align: center;
+}
+#display
+{
+    border:1px solid black;
+    padding: 7px 5px;
+    width: 54.5%;
+    margin-left: 20px;
+}
+#form
+{
+    border: 1px solid black;
+    margin-top: 30px;
+    padding: 14px 14px;
+    width: 53%;
+    margin-left: 20px;
+}
+.submit
+{
+    margin-top: 10px;
+    width: 100%;
+}
+#display_date
+{
+    border: 1px solid black;
+    width: auto;
+    height: 20px;
+    margin-top: 57px;
+    margin-left: 20px;
+    padding: 10px;
+}
+.main
+{
+    display: flex;
+}

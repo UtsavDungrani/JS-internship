@@ -1,0 +1,126 @@
+* 
+{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+marquee 
+{
+    margin-top: 10px;
+}
+
+table 
+{
+    margin: 15px 20px;
+    border-collapse: collapse;
+}
+
+table tr td 
+{
+    padding: 5px;
+}
+
+.submit-button 
+{
+    margin-top: 10px;
+    width: 240px;
+    height: 30px;
+}
+
+th 
+{
+    border: 2px solid black;
+    padding: 6px 6px;
+}
+
+.container 
+{
+    display: flex;
+    margin-top: 15px;
+}
+
+#result 
+{
+    background-color: aqua;
+    border: 2px solid black;
+    margin-left: 100px;
+    font-size: 20px;
+    border-radius: 3%;
+}
+
+.main 
+{
+    height: 220px;
+    margin-left: 80px;
+    border: 2px solid black;
+    border-radius: 2%;
+}
+
+.tbl_result 
+{
+    border: 2px solid black;
+    margin-top: 8px;
+}
+
+.o 
+{
+    border: 2px solid black;
+    padding: 6px 6px;
+    height: 19px;
+    text-align: center;
+}
+
+.rs_head 
+{
+    text-align: center;
+    margin-top: 2px;
+}
+
+.tbl_criteria 
+{
+    margin-top: 5px;
+}
+
+.hidden 
+{
+    display: none;
+}
+.text
+{
+    text-align: center;
+}
+.form
+{
+    border: 2px solid black;
+    width: 300px;
+}
+.con
+{
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#Name
+{
+    width: 97%;
+}
+#standardSelect
+{
+    width:100%;
+}
+#subjectSelect
+{
+    width: 100%;
+}
+#groupSelect
+{
+    width: 100%;
+}
+#dis_info
+{
+    font-weight: 100;
+    margin-left: 20px;
+    width: 100%;
+}

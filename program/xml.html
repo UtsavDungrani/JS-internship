@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xml</title>
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            padding: 16px;
+            margin: 16px;
+            text-align: center;
+        }
+        .card img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <button id="btnGetVideos">Get Videos</button>
+    <div id="result"></div>
+    <h2 id="vidTitle"></h2>
+    <video id="videoPlayer" width="600" controls style="display: none;"></video>
+
+    <script>
+        window.onload = () => {
+            document.getElementById("btnGetVideos").addEventListener("click", getVideos);
+        };
+
+        getVideos = () => {
+            document.getElementById("result").innerHTML = "";
+            var url = "https://mlassoff.github.io/syndicatedvideos/";
+
+            fetch(url)
+            .then(function(response) {
+                return response.text();
+            }).then(function(videos) {
+                displayPlayer(videos);
+            });
+        };
+
+        displayPlayer = (videos) => {
+            console.log(videos);
+
+            parser = new DOMParser();
+
+            let xmlDoc = parser.parseFromString(videos, "text/xml");
+            console.log(xmlDoc);
+
+            let items = xmlDoc.getElementsByTagName("item");
+            console.log(items);
+
+            for (let i = 0; i < items.length; i++) {
+                const title = items[i].getElementsByTagName("title")[0].firstChild.nodeValue;
+                const description = items[i].getElementsByTagName("description")[0].firstChild.nodeValue;
+                const media = items[i].getElementsByTagName("media:thumbnail")[0].getAttribute("url");
+                const videoURL = items[i].getElementsByTagName("enclosure")[0].getAttribute("url");
+                buildCard(title, description, media, videoURL);
+            }
+        };
+
+        buildCard = (title, description, media, videoURL) => {
+            const div = document.createElement("div");
+            div.className = "card";
+
+            const img = document.createElement("img");
+            img.setAttribute("src", media);
+
+            const videoTitle = document.createElement("h2");
+            videoTitle.textContent = title;
+
+            const videoDescription = document.createElement("p");
+            videoDescription.textContent = description;
+
+            div.appendChild(img);
+            div.appendChild(videoTitle);
+            div.appendChild(videoDescription);
+
+            const button = document.createElement("button");
+            button.innerHTML = "Play";
+            button.onclick = () => {
+                document.getElementById("videoPlayer").src = videoURL;
+                document.getElementById("videoPlayer").play();
+                document.getElementById("vidTitle").innerHTML = title;
+                document.getElementById("videoPlayer").style.display = "block";
+            };
+            div.appendChild(button);
+            document.getElementById("result").appendChild(div);
+        };
+    </script>
+</body>
+</html>

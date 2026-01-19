@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_array2</title>
+</head>
+<body>
+    <div id="output"></div>
+    <script>
+        var myinteger = [];
+
+        while (true) {
+            var newint = prompt("Enter an integer");
+            if (newint === null || newint.trim() === "") {
+                continue; // Skip empty inputs
+            }
+            
+            newint = parseInt(newint, 10);
+            if (isNaN(newint)) {
+                alert("Please enter a valid integer");
+                continue;
+            }
+            
+            myinteger.push(newint);
+
+            var exit = prompt("If you are done, press xxx");
+            if (exit === 'xxx') {
+                break;
+            }
+        }
+
+        console.log(myinteger.length);
+        let total = 0;
+        let product = 1;
+        
+        for (let x = 0; x < myinteger.length; x++) {
+            total += myinteger[x];
+            product *= myinteger[x];
+        }
+        
+        console.log(total);
+        document.getElementById("output").innerHTML = "Sum: " + total + "<br>";
+        document.getElementById("output").innerHTML += "Product: " + product + "<br>";
+        document.getElementById("output").innerHTML += "Average: " + Math.round(total / myinteger.length);
+    </script>
+</body>
+</html>

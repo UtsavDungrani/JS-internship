@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_set_</title>
+</head>
+<body>
+    <div id="output"></div>
+    <script>
+        let str=new Set();
+        str.add("Harry Potter");
+        str.add("James Potter");
+        str.add("Lily Potter");
+        str.add("Albus Dumbeldoor");
+        str.add("Serius Snape");
+        str.add("Minarva Magonald");
+
+        str.delete("Serius Snape");
+
+        function logSetElements(value1, value2, set) 
+        {
+            console.log(`s[${value1}] = ${value2}`);
+        }
+
+        new Set(['foo', 'bar', 'hey']).forEach(logSetElements);
+        console.log(str);
+
+        str.clear();
+    </script>
+</body>
+</html>

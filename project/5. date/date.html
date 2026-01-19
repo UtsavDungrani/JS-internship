@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="date.css">
+        <title>Date</title>
+    </head>
+    <body>
+        <div class="container">
+            <div>
+                <div id="display"></div>
+                <div class="main">
+                    <form id="form">
+                        <input type="radio" name="date" value="year" class="radio">
+                        <label>Year</label>
+                        
+                        <input type="radio" name="date" value="month" class="radio" style="margin-left: 10px;">
+                        <label>Month</label>
+                        
+                        <input type="radio" name="date" value="day" class="radio" style="margin-left: 10px;">
+                        <label>Day</label>
+                        
+                        
+                        <input type="radio" name="date" value="hour" class="radio" style="margin-left: 10px;">
+                        <label>Hour</label>
+                        
+                        <input type="radio" name="date" value="minute" class="radio" style="margin-left: 10px;">
+                        <label>Minute</label>
+                        
+                        <input type="radio" name="date" value="second" class="radio" style="margin-left: 10px;">
+                        <label>Second</label>
+                        
+                        <input type="radio" name="date" value="time" class="radio" style="margin-left: 10px;">
+                        <label>Time</label>
+
+                        <input type="radio" name="date" value="date" class="radio" style="margin-left: 10px;">
+                        <label>Date</label>
+                        
+                        <div id="style_month" style="display: none; margin-left: -330px;">
+                            <input type="radio" name="month_style" value="numeric" class="radio" style="margin-top: 10px;">
+                            <label>Numeric</label><br>
+                            
+                            <input type="radio" name="month_style" value="string" class="radio" style="margin-left: -17px;">
+                            <label>String</label>
+                        </div>
+
+                        <div id="style_time" style="display: none; margin-left: 368px;">
+                            <input type="radio" name="time_style" value="12hour" class="radio" style="margin-top: 10px;">
+                            <label>12 Hour</label><br>
+                            
+                            <input type="radio" name="time_style" value="24hour" class="radio" style="margin-left: -1px;">
+                            <label>24 Hour</label>
+                        </div>
+
+                        <div id="style_date" style="display: none; margin-left: 544px;">
+                            <input type="radio" name="date_style" value="numeric_month" class="radio" style="margin-top: 10px;">
+                            <label>Numeric month</label><br>
+                            
+                            <input type="radio" name="date_style" value="string_month" class="radio" style="margin-left: -17px;">
+                            <label>String month</label><br>
+                            
+                            <input type="radio" name="date_style" value="ddmmyyyy" class="radio" style="margin-left: 5px;">
+                            <label>DD/MM/YYYY</label>
+                            
+                            <input type="radio" name="date_style" value="mmddyyyy" class="radio" style="margin-left: 5px;">
+                            <label>MM/DD/YYYY</label>
+                            
+                            <input type="radio" name="date_style" value="yyyymmdd" class="radio" style="margin-left: 5px;">
+                            <label>YYYY/MM/DD</label>
+                            
+                            <input type="radio" name="date_style" value="yyyyddmm" class="radio" style="margin-left: 5px;">
+                            <label>YYYY/DD/MM</label>
+                        </div><br>
+                        
+                        <input type="date">
+                        <input type="submit" name="submit" value="Submit" class="submit">
+                    </form>
+                    <div id="display_date"></div>
+                </div>
+            </div>
+        </div>
+        <script src="date.js"></script>
+    </body>
+</html>

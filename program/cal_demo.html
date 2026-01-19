@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cal_demo</title>
+    <script>
+        function sum(event) 
+        {
+            event.preventDefault();
+
+            var nOne = document.myform.one.value;
+            var nTwo = document.myform.two.value;
+            var opr = document.myform.opr.value;
+
+            var no1=parseFloat(nOne);
+            var no2=parseFloat(nTwo);
+
+            if(document.getElementById("opr1").checked||document.getElementById("opr2").checked||document.getElementById("opr3").checked||document.getElementById("opr4").checked)
+            {
+
+                if(opr=="+")
+                {
+                    var sum=no1+no2;
+                    document.getElementById('result').innerText = 'Sum: ' + sum;
+                }
+                else if(opr=="-")
+                {
+                    var sub=no1-no2;
+                    document.getElementById('result').innerText = 'sub: ' + sub;
+                }
+                else if(opr=="*")
+                {
+                    var multi=no1*no2;
+                    document.getElementById('result').innerText = 'Multiply: ' + multi;
+                }
+                else
+                {
+                    if(no2==0)
+                    {
+                        alert("you can't divide no1 with 0.")
+                    }
+                    else
+                    {
+                        var div=no1/no2;
+                        document.getElementById('result').innerText = 'Division: ' + div;
+                    }
+                }
+            }
+            else
+            {
+                alert("Select any radio button to perform any operation");
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="main">
+        <form method="post" name="myform">
+            <label>no1</label>
+            <input type="text" name="one"><br>
+            <label>no2</label>
+            <input type="text" name="two"><br><br>
+
+            <label>Sum:</label><input type="radio" name="opr" value="+" id="opr1">
+            <label>Sub:</label><input type="radio" name="opr" value="-" id="opr2">
+            <label>Multply:</label><input type="radio" name="opr" value="*" id="opr3">
+            <label>Divide:</label><input type="radio" name="opr" value="/" id="opr4">
+
+            <br><br>
+            <input type="submit" name="btn_submit" value="submit" onclick="sum(event);">
+        </form>
+        <div id="result"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="result.css">
+    <title>Result</title>
+    <script src="result.js" defer></script>
+</head>
+<body>
+    <div id="info">
+        <h1 class="text">Enter your information</h1>
+        <div class="con">
+            <div class="form">
+                <form method="post" name="myinformation" onsubmit="showResult(event);">
+                    <table>
+                        <tr>
+                            <td><label>Name:</label></td>
+                            <td><input type="text" id="Name"></td>
+                        </tr>
+                        <tr>
+                            <td>Standard:</td>
+                            <td>
+                                <select id="standardSelect">
+                                    <option value="0">std</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr id="subjectRow" style="display: none;">
+                            <td>Field:</td>
+                            <td>
+                                <select id="subjectSelect">
+                                    <option value="0">Select Field</option>
+                                    <option value="science">Science</option>
+                                    <option value="arts">Arts</option>
+                                    <option value="commerce">Commerce</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr id="groupRow" style="display: none;">
+                            <td>Group:</td>
+                            <td>
+                                <select id="groupSelect">
+                                    <option value="0">Select Group</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><input type="submit" name="btn_sub" value="submit" style="width: 250px; height: 30px; font-size: medium;"></td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="rsu" class="hidden">
+        <marquee><h2>Enter your gained marks to see your Result!!</h2></marquee>
+        <div class="container">
+            <div class="main">
+                <form method="post" name="myform" onsubmit="mark(event);">
+                    <table>
+                        <tr>
+                            <td><label for="math" id="sub_1"></label></td>
+                            <td><input type="number" name="math" id="math" oninput="hideResult();"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="sci" id="sub_2"></label></td>
+                            <td><input type="number" name="sci" id="sci" oninput="hideResult();"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="eng" id="sub_3"></label></td>
+                            <td><input type="number" name="eng" id="eng" oninput="hideResult();"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="com" id="sub_4"></label></td>
+                            <td><input type="number" name="com" id="com" oninput="hideResult();"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="guj" id="sub_5"></label></td>
+                            <td><input type="number" name="guj" id="guj" oninput="hideResult();"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" rowspan="2"><input type="submit" name="btn_submit" class="submit-button" value="submit" style="width: 250px; height: 30px;"></td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+            <div id="result" class="hidden">
+                <h1 class="rs_head">Result</h1>
+                
+                <!-- Shows information of student using javascript -->
+                <div id="dis_info">
+                </div>
+
+                <table class="tbl_result">
+                    <tr>
+                        <th style="font-weight: bold;">Subject</th>
+                        <th id="col_math"></th>
+                        <th id="col_sci">Science</th>
+                        <th id="col_eng">English</th>
+                        <th id="col_com">Computer</th>
+                        <th id="col_guj">Gujarati</th>
+                        <th id="col_total">Total</th>
+                    </tr>
+                    <tr>
+                        <th class="o">Marks</th>
+                        <td class="o" id="rs_math"></td>
+                        <td class="o" id="rs_sci"></td>
+                        <td class="o" id="rs_eng"></td>
+                        <td class="o" id="rs_com"></td>
+                        <td class="o" id="rs_guj"></td>
+                        <td class="o" id="rs_total"></td>
+                    </tr>
+                    <tr>
+                        <th class="o" id="per">Percentage</th>
+                        <td class="o" id="rs_per" colspan="3"></td>
+                        <th class="o" id="gra">Grade</th>
+                        <td class="o" colspan="2" id="rs_gra"></td>
+                    </tr>
+                </table>
+                <table class="tbl_criteria">
+                    <tr>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                    <tr>
+                        <td class="o">100%</td>
+                        <td class="o">A+</td>
+                    </tr>
+                    <tr>
+                        <td class="o">90% - 100%</td>
+                        <td class="o">A</td>
+                    </tr>
+                    <tr>
+                        <td class="o">80% - 90%</td>
+                        <td class="o">B</td>
+                    </tr>
+                    <tr>
+                        <td class="o">70% - 80%</td>
+                        <td class="o">C</td>
+                    </tr>
+                    <tr>
+                        <td class="o">60% - 70%</td>
+                        <td class="o">D</td>
+                    </tr>
+                    <tr>
+                        <td class="o">50% - 60%</td>
+                        <td class="o">E+</td>
+                    </tr>
+                    <tr>
+                        <td class="o">37% - 50%</td>
+                        <td class="o">E-</td>
+                    </tr>
+                    <tr>
+                        <td class="o">0% - 37%</td>
+                        <td class="o">F</td>
+                    </tr>
+                </table>
+            </div>
+        </div>  
+    </div>
+</body>
+</html>

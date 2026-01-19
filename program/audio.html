@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>audio</title>
+</head>
+<body>
+    <button id="btnPlay">Play</button>
+    <button id="btnStop">Stop</button>
+    <button id="btnPause">Pause</button>
+    <button id="btnVolUp">Volume Up</button>
+    <button id="btnVolDown">Volume Down</button>
+    <button id="btnChangeSong">Change Song</button>
+    <script>
+        const btnPlay = document.getElementById("btnPlay");
+        const btnStop = document.getElementById("btnStop");
+        const btnPause = document.getElementById("btnPause");
+        const btnVolUp = document.getElementById("btnVolUp");
+        const btnVolDown = document.getElementById("btnVolDown");
+        const btnChangeSong = document.getElementById("btnChangeSong");
+
+        const audioplayer = new Audio("audio.mp3");
+
+        btnPlay.addEventListener("click", (e) => {
+            let buttonClicked=e.target.id;
+            if(buttonClicked=="btnPlay")
+            {
+                audioplayer.play();
+            }
+        });
+
+        btnStop.addEventListener("click", (e) => {
+            audioplayer.pause();
+            audioplayer.currentTime = 0;
+        });
+
+        btnPause.addEventListener("click", (e) => {
+            audioplayer.pause();
+        });
+
+        btnVolUp.addEventListener("click", (e) => {
+            if (audioplayer.volume < 1) {
+                audioplayer.volume = Math.min(1, audioplayer.volume + 0.1);
+            }
+        });
+
+        btnVolDown.addEventListener("click", (e) => {
+            if (audioplayer.volume > 0) {
+                audioplayer.volume = Math.max(0, audioplayer.volume - 0.1);
+            }
+        });
+
+        btnChangeSong.addEventListener("click", (e) => {
+            audioplayer.src = "audio_3.mp3";
+            // audioplayer.play();
+        });
+    </script>
+</body>
+</html>

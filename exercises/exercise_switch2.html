@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_switch</title>
+</head>
+<body>
+    <p>
+        1. Apple $0.99<br>
+        2. Pear $0.79<br>
+        3. Orange $1.19<br>
+        4. Grapes $1.49<br>
+        5. Grapefruit $1.79<br>
+        6. Kiwi $0.79<br>
+        7. Apricots $1.29<br>
+    </p>
+    <script>
+        let fruit=prompt("Enter no [1-7] to purchase food");
+
+        let purchase=prompt("Enter no of quantity of food");
+
+        switch(fruit)
+        {
+            case "1":
+                console.log(purchase+" Apple    $"+(purchase*0.99));
+                break;
+            case "2":
+                console.log(purchase+" Pear    $"+(purchase*0.79));
+                break;
+            case "3":
+                console.log(purchase+" Orange    $"+(purchase*1.19));
+                break;
+            case "4":
+                console.log(purchase+" Grapes    $"+(purchase*1.49));
+                break;
+            case "5":
+                console.log(purchase+" Grapefruit    $"+(purchase*1.79));
+                break;
+            case "6":
+                console.log(purchase+" Kiwi    $"+(purchase*0.79));
+                break;
+            case "7":
+                console.log(purchase+" Apricots    $"+(purchase*1.29));
+        }
+
+        
+    </script>
+</body>
+</html>

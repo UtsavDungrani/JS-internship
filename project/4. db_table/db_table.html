@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="db_table.css">
+    <title>db_table</title>
+</head>
+<body>
+    <div id="container">
+        <div id="main">
+            <div id="con_form">
+                <h1>Enter your information</h1>
+                <form id="myform">
+                    <input type="text" name="enter" placeholder="name" id="name"><br>
+                    <input type="number" name="enter" placeholder="mobile no." id="mobile_no"><br>
+                    <input type="text" name="enter" placeholder="email" id="email"><br>
+                    <textarea name="enter" placeholder="address" id="address" rows="4" cols="50"></textarea><br>
+                    <center>
+                        <button type="submit" name="enter" value="submit" id="submit" class="btn">
+                            <i class="animation"></i>Submit<i class="animation"></i>
+                        </button>
+                    </center>
+                </form>
+            </div>
+            <div id="con_table">
+                <table id="table" class="table">
+                    <tr>
+                        <th>Name</th>
+                        <th>Mobile no</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="db_table.js"></script>
+</body>
+</html>

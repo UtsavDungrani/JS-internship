@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <style>
+        #container {
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 150px;
+            text-align: center;
+            display: grid;
+            width: 1000px;
+            grid-template-columns: 200px 200px;
+            grid-template-rows: 200px 200px;
+            gap: 40px;
+            border: none;
+        }
+
+        div {
+            width: 200px;
+            height: 200px;
+            border: 1px solid black;
+        }
+
+        #red {
+            background-color: red;
+        }
+
+        #blue {
+            background-color: blue;
+        }
+        #green {
+            background-color: green;
+        }
+        #yellow {
+            background-color: yellow;
+        }
+
+        button{
+            width: 200px;
+            height: 30px;
+        }
+</style>
+</head>
+<body>
+    <div id="container">
+        <div id="red"></div>
+        <div id="blue"></div>
+        <div id="green"></div>
+        <div id="yellow"></div>
+    </div>
+    <div style="border: none; margin-top: 250px; margin-left: 250px;">
+        <p>Click a box to change it's background color.</p>
+        <button id="col_button">Switch Colors</button>
+    </div>
+    <script>
+        var num=document.getElementById("col_button");
+
+        num.addEventListener("click", function(){
+            function getRandomColor() {
+                const randomR = Math.round(Math.random() * 255);
+                const randomG = Math.round(Math.random() * 255);
+                const randomB = Math.round(Math.random() * 255);
+                return `rgb(${randomR}, ${randomG}, ${randomB})`;
+            }
+
+            document.getElementById("red").style.backgroundColor=getRandomColor();
+            document.getElementById("blue").style.backgroundColor=getRandomColor();
+            document.getElementById("green").style.backgroundColor=getRandomColor();
+            document.getElementById("yellow").style.backgroundColor=getRandomColor();
+        });
+    </script>
+</body>
+</html>

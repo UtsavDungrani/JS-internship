@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_loop</title>
+</head>
+<body>
+    <script>
+        // 0 to 100 by 10's
+
+        let x=1;
+
+        while(x<11)
+        {
+            console.log(x*10);
+            x++;
+        }
+
+        console.log("---------------------------------------")
+        console.log("---------------------------------------")
+        
+        //Count from 100 to 0 displaying only the odd numbers
+        
+        
+        let y=100;
+
+        while(y>=0)
+        {
+            if(y%2!=0)
+            {
+                console.log(y);
+            }
+            y--;
+        }
+
+        console.log("---------------------------------------")
+        console.log("---------------------------------------")
+        
+        // Print 10 rows of asterisks. In the first row print one, in the second row two and so on until you print ten asterisks in the 10th row.
+
+        let row = 1;
+        let asterisks = "";
+
+        while (row <= 10) 
+        {
+            let i = 0;
+            
+            while (i < row) 
+            {
+            asterisks += "*";
+            i++;
+            }
+            console.log(asterisks);
+            asterisks = "";
+            row++;
+        }
+    </script>
+</body>
+</html>

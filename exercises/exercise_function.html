@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercise_function</title>
+</head>
+<body>
+    <div id="output"></div>
+
+    <script>
+        function amouuntday(age,amount)
+        {
+            if(age<85)
+            {
+                var need=(85-age)*365*amount;
+                document.getElementById("output").innerHTML="you will need "+need+" ammount of food to last you until the age of 85.";
+            }
+            else
+            {
+                document.getElementById("output").innerHTML="invalid age";
+            }
+        }
+
+        let age=prompt("enter our age");
+
+        let amount=prompt("enter ammount you consume in one day");
+
+        amouuntday(age,amount);
+
+    </script>
+</body>
+</html>
